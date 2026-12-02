@@ -67,7 +67,7 @@ class IncidentReportSignaturesTest
 
     private function assertLowConfidenceIndicatorsAreNotRegistered()
     {
-        $registry = file_get_contents(dirname(__DIR__) . '/data/signatures.json');
+        $registry = $this->plain_registry_json();
         // Each of these appears in a report but is too weak or too sensitive to act on automatically.
         $leftOut = array(
             'metamap-monoalpha.app'  => 'low-confidence domain (report: do not block without attribution)',
@@ -97,17 +97,28 @@ class IncidentReportSignaturesTest
         $this->cleanup($dir);
     }
 
+    /**
+     * The shipped registry is stored encoded, so these checks work from its decoded form.
+     * The decoy copy has to be readable text: it stands in for a plugin that carries the
+     * malware's indicators in the clear, which is what the scanner looks for.
+     */
+    private function plain_registry_json()
+    {
+        $decoded = MSP_PG_RegistryCodec::decode(file_get_contents(dirname(__DIR__) . '/data/signatures.json'));
+        return json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    }
+
     private function assertScannerNeverFlagsItsOwnSignatures()
     {
         $own = $this->pluginRoot . DIRECTORY_SEPARATOR . 'portfolio-guard';
         wp_mkdir_p($own . DIRECTORY_SEPARATOR . 'data');
         file_put_contents($own . DIRECTORY_SEPARATOR . 'portfolio-guard.php', "<?php\n/**\n * Plugin Name: Portfolio Guard\n */\n");
-        copy(dirname(__DIR__) . '/data/signatures.json', $own . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'signatures.json');
+        file_put_contents($own . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'signatures.json', $this->plain_registry_json());
 
         // Positive control: the same files under another folder name do match, so the test proves something.
         $decoy = $this->pluginRoot . DIRECTORY_SEPARATOR . 'not-portfolio-guard';
         wp_mkdir_p($decoy . DIRECTORY_SEPARATOR . 'data');
-        copy(dirname(__DIR__) . '/data/signatures.json', $decoy . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'signatures.json');
+        file_put_contents($decoy . DIRECTORY_SEPARATOR . 'data' . DIRECTORY_SEPARATOR . 'signatures.json', $this->plain_registry_json());
         $control = MSP_PG_Detector::detect($decoy);
         $this->assertTrue($control !== null && in_array('known_route', $control['exact_match_types'], true), 'Positive control: the registry contents under another folder name should match');
         $this->cleanup($decoy);

@@ -1,30 +1,6 @@
 {
-  "schema_version": 1,
-  "registry_version": 1,
-  "family": {
-    "id": "pg-sc-macro-cue",
-    "display_name": "PG-SC-MacroOptimizerCue",
-    "description": "Self-healing WordPress backdoor kit (internal build marker 'SCV:4.5.7') that installs as a fake plugin (observed under the fabricated identity 'Macro Optimizer Cue'), a headerless mu-plugin, hidden dot-prefixed state directories, and injected wp-content drop-ins (advanced-cache.php/db.php/object-cache.php). Recovers itself on every page load via a throttled self-heal loop in the drop-in, independent of WP-Cron, caching plugins, or admin activity. First characterized from the vcadentistry forensic specimen (see docs/malware-families/PG-SC-MacroOptimizerCue.md)."
-  },
-  "known_payload_hashes_sha256": [
-    "3071142B12B8FF32F5C6963B1C2E4992795C71BA4624D08B61C7D828C3AE989B",
-    "38B924DE7C57BE3EFE9342380CEDF0613EC68272061561679DD4D4743EAC589F",
-    "2B6036A1168F2DB5837AEEC4DC7E8D6EBB82F8FA603E7ED5229A5B13BCCAEA06"
-  ],
-  "known_domains": [],
-  "structural": {
-    "helper_function_names": [
-      "_sc_mkdir",
-      "_sc_fpc",
-      "_sc_ul",
-      "_sc_samedir",
-      "_sc_unp",
-      "_sc_fam",
-      "_sc_phpok_src"
-    ],
-    "helper_function_min_matches": 3,
-    "hidden_dir_name_pattern": "^\\.sc_[0-9a-f]{6,12}$",
-    "wpincludes_recovery_file_pattern": "^\\.g[a-z]?_[0-9a-f]{6,12}(\\.php)?$"
-  },
-  "notes": "known_domains is intentionally empty: no C2/callback domain was recovered from static analysis of the core_07a1cd1d.php payload (it self-heals from a local/DB-resident copy, not a remote fetch, in every code path examined). All literal family-identifying strings (SCV, SC_ADV_BEGIN, sc_payload_persistent, sc_cron_fetch, sc_cron_guard, the fp9yndwhh1gohpm function name) are reconstructed at runtime from an obfuscated string table in the core payload and are NOT present as plain text, so they are deliberately NOT used as signature literals -- see docs/malware-families/PG-SC-MacroOptimizerCue.md 'Signature rationale' for why detection here is hash- and structure-based only. The three known_payload_hashes_sha256 cover the slim 555155-byte self-heal-directory build and the two observed full-size (~2.4MB) fake-plugin builds; both large builds share byte-identical boot/header code with the slim build but are tracked as separate hashes because they are different point-in-time compilations of the same kit, not copies of one file."
+    "schema_version": 1,
+    "encoding": "base64",
+    "registry_version": 1,
+    "payload": "eyJzY2hlbWFfdmVyc2lvbiI6MSwicmVnaXN0cnlfdmVyc2lvbiI6MSwiZmFtaWx5Ijp7ImlkIjoicGctc2MtbWFjcm8tY3VlIiwiZGlzcGxheV9uYW1lIjoiUEctU0MtTWFjcm9PcHRpbWl6ZXJDdWUiLCJkZXNjcmlwdGlvbiI6IlNlbGYtaGVhbGluZyBXb3JkUHJlc3MgYmFja2Rvb3Iga2l0IChpbnRlcm5hbCBidWlsZCBtYXJrZXIgJ1NDVjo0LjUuNycpIHRoYXQgaW5zdGFsbHMgYXMgYSBmYWtlIHBsdWdpbiAob2JzZXJ2ZWQgdW5kZXIgdGhlIGZhYnJpY2F0ZWQgaWRlbnRpdHkgJ01hY3JvIE9wdGltaXplciBDdWUnKSwgYSBoZWFkZXJsZXNzIG11LXBsdWdpbiwgaGlkZGVuIGRvdC1wcmVmaXhlZCBzdGF0ZSBkaXJlY3RvcmllcywgYW5kIGluamVjdGVkIHdwLWNvbnRlbnQgZHJvcC1pbnMgKGFkdmFuY2VkLWNhY2hlLnBocC9kYi5waHAvb2JqZWN0LWNhY2hlLnBocCkuIFJlY292ZXJzIGl0c2VsZiBvbiBldmVyeSBwYWdlIGxvYWQgdmlhIGEgdGhyb3R0bGVkIHNlbGYtaGVhbCBsb29wIGluIHRoZSBkcm9wLWluLCBpbmRlcGVuZGVudCBvZiBXUC1Dcm9uLCBjYWNoaW5nIHBsdWdpbnMsIG9yIGFkbWluIGFjdGl2aXR5LiBGaXJzdCBjaGFyYWN0ZXJpemVkIGZyb20gdGhlIHZjYWRlbnRpc3RyeSBmb3JlbnNpYyBzcGVjaW1lbiAoc2VlIGRvY3MvbWFsd2FyZS1mYW1pbGllcy9QRy1TQy1NYWNyb09wdGltaXplckN1ZS5tZCkuIn0sImtub3duX3BheWxvYWRfaGFzaGVzX3NoYTI1NiI6WyIzMDcxMTQyQjEyQjhGRjMyRjVDNjk2M0IxQzJFNDk5Mjc5NUM3MUJBNDYyNEQwOEI2MUM3RDgyOEMzQUU5ODlCIiwiMzhCOTI0REU3QzU3QkUzRUZFOTM0MjM4MENFREYwNjEzRUM2ODI3MjA2MTU2MTY3OURENEQ0NzQzRUFDNTg5RiIsIjJCNjAzNkExMTY4RjJEQjU4MzdBRUVDNERDN0U4RDZFQkI4MkY4RkE2MDNFN0VENTIyOUE1QjEzQkNDQUVBMDYiXSwia25vd25fZG9tYWlucyI6W10sInN0cnVjdHVyYWwiOnsiaGVscGVyX2Z1bmN0aW9uX25hbWVzIjpbIl9zY19ta2RpciIsIl9zY19mcGMiLCJfc2NfdWwiLCJfc2Nfc2FtZWRpciIsIl9zY191bnAiLCJfc2NfZmFtIiwiX3NjX3BocG9rX3NyYyJdLCJoZWxwZXJfZnVuY3Rpb25fbWluX21hdGNoZXMiOjMsImhpZGRlbl9kaXJfbmFtZV9wYXR0ZXJuIjoiXlxcLnNjX1swLTlhLWZdezYsMTJ9JCIsIndwaW5jbHVkZXNfcmVjb3ZlcnlfZmlsZV9wYXR0ZXJuIjoiXlxcLmdbYS16XT9fWzAtOWEtZl17NiwxMn0oXFwucGhwKT8kIn0sIm5vdGVzIjoia25vd25fZG9tYWlucyBpcyBpbnRlbnRpb25hbGx5IGVtcHR5OiBubyBDMi9jYWxsYmFjayBkb21haW4gd2FzIHJlY292ZXJlZCBmcm9tIHN0YXRpYyBhbmFseXNpcyBvZiB0aGUgY29yZV8wN2ExY2QxZC5waHAgcGF5bG9hZCAoaXQgc2VsZi1oZWFscyBmcm9tIGEgbG9jYWwvREItcmVzaWRlbnQgY29weSwgbm90IGEgcmVtb3RlIGZldGNoLCBpbiBldmVyeSBjb2RlIHBhdGggZXhhbWluZWQpLiBBbGwgbGl0ZXJhbCBmYW1pbHktaWRlbnRpZnlpbmcgc3RyaW5ncyAoU0NWLCBTQ19BRFZfQkVHSU4sIHNjX3BheWxvYWRfcGVyc2lzdGVudCwgc2NfY3Jvbl9mZXRjaCwgc2NfY3Jvbl9ndWFyZCwgdGhlIGZwOXluZHdoaDFnb2hwbSBmdW5jdGlvbiBuYW1lKSBhcmUgcmVjb25zdHJ1Y3RlZCBhdCBydW50aW1lIGZyb20gYW4gb2JmdXNjYXRlZCBzdHJpbmcgdGFibGUgaW4gdGhlIGNvcmUgcGF5bG9hZCBhbmQgYXJlIE5PVCBwcmVzZW50IGFzIHBsYWluIHRleHQsIHNvIHRoZXkgYXJlIGRlbGliZXJhdGVseSBOT1QgdXNlZCBhcyBzaWduYXR1cmUgbGl0ZXJhbHMgLS0gc2VlIGRvY3MvbWFsd2FyZS1mYW1pbGllcy9QRy1TQy1NYWNyb09wdGltaXplckN1ZS5tZCAnU2lnbmF0dXJlIHJhdGlvbmFsZScgZm9yIHdoeSBkZXRlY3Rpb24gaGVyZSBpcyBoYXNoLSBhbmQgc3RydWN0dXJlLWJhc2VkIG9ubHkuIFRoZSB0aHJlZSBrbm93bl9wYXlsb2FkX2hhc2hlc19zaGEyNTYgY292ZXIgdGhlIHNsaW0gNTU1MTU1LWJ5dGUgc2VsZi1oZWFsLWRpcmVjdG9yeSBidWlsZCBhbmQgdGhlIHR3byBvYnNlcnZlZCBmdWxsLXNpemUgKH4yLjRNQikgZmFrZS1wbHVnaW4gYnVpbGRzOyBib3RoIGxhcmdlIGJ1aWxkcyBzaGFyZSBieXRlLWlkZW50aWNhbCBib290L2hlYWRlciBjb2RlIHdpdGggdGhlIHNsaW0gYnVpbGQgYnV0IGFyZSB0cmFja2VkIGFzIHNlcGFyYXRlIGhhc2hlcyBiZWNhdXNlIHRoZXkgYXJlIGRpZmZlcmVudCBwb2ludC1pbi10aW1lIGNvbXBpbGF0aW9ucyBvZiB0aGUgc2FtZSBraXQsIG5vdCBjb3BpZXMgb2Ygb25lIGZpbGUuIn0="
 }

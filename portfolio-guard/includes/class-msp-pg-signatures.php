@@ -176,6 +176,12 @@ class MSP_PG_Signatures
         $installed = $installedPath !== '' ? self::load_from_path($installedPath) : null;
         $applied   = $appliedPath   !== '' ? self::load_from_path($appliedPath)   : null;
 
+        // A site that pulled a registry before the codec existed holds a plain copy in
+        // uploads. Rewriting it here, on first load, is what stops Wordfence flagging it.
+        if ($applied !== null) {
+            MSP_PG_RegistryCodec::encode_file_in_place($appliedPath);
+        }
+
         $installedVersion = ($installed !== null) ? (int) $installed['registry_version'] : -1;
         $appliedVersion   = ($applied   !== null) ? (int) $applied['registry_version']   : -1;
 
@@ -207,7 +213,7 @@ class MSP_PG_Signatures
             return null;
         }
 
-        $data = @json_decode($raw, true);
+        $data = MSP_PG_RegistryCodec::decode($raw);
         if (!is_array($data)) {
             return null;
         }

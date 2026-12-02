@@ -246,7 +246,7 @@ class UpdateInfrastructureTest
 
     private function installed_registry_version()
     {
-        $bundled = json_decode(file_get_contents(dirname(dirname(__DIR__)) . '/portfolio-guard/data/signatures.json'), true);
+        $bundled = MSP_PG_RegistryCodec::decode(file_get_contents(dirname(dirname(__DIR__)) . '/portfolio-guard/data/signatures.json'));
         return (int) $bundled['registry_version'];
     }
 

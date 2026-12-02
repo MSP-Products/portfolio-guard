@@ -40,6 +40,23 @@ git push origin v2.0.4
 
 The workflow triggers automatically on the `v*` tag. Monitor progress in the Actions tab.
 
+## The signature registry is encoded on disk
+
+A registry lists the malware's own indicators, and Wordfence flags a readable copy as malware (issue #10). So the registry has two forms:
+
+| Where | Form | Why |
+|---|---|---|
+| `registry-src/signatures*.json` | plain | The file you edit. The update feed publishes `registry-src/signatures.json`, because the signed manifest covers its plain bytes. |
+| `portfolio-guard/data/signatures*.json` | encoded | What ships in the plugin ZIP. Generated; never edit it by hand. |
+
+After editing a registry, regenerate the shipped copy and commit both:
+
+```bash
+php portfolio-guard/scripts/encode-registry.php
+```
+
+The release workflow runs `encode-registry.php --check` and fails if `data/` is out of date, and `validation/release-package-test.php` fails if a registry in the ZIP is readable. On a site, the plugin decodes the file when it loads it and writes the copy it downloads into `wp-content/uploads/portfolio-guard/` encoded as well.
+
 ## Artifacts
 
 Each release publishes three assets:
