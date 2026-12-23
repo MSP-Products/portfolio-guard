@@ -30,9 +30,9 @@
 
 Full rationale, IOCs and execution chains are in `docs/malware-families/*.md` (the four new-style families) and `research/` (the original plugin families). They are not repeated here.
 
-### B.1 Plugin-directory families (`data/signatures.json`, `registry_version` 3, 12 variants)
+### B.1 Plugin-directory families (`data/signatures.json`, `registry_version` 4, 14 variants)
 
-`laravel-janet`, `framework-triappment`, `platformist-quadendpointer`, `smartrestal-serverful`, `uniserviceist-multiinfrastructure`, `miniapplicationing-protypescriptic`, `these-middleware`, `macrolayer-macroflag`, `macro-optimizer-cue`, `wp-link-helper`, `wp-pup-plugin` (Apple Dental Longview), `levine-load-helper-backdoor` (Levine Eye Care). The family label is `wordpress-shared-plugin-framework` (`MSP_PG_Config::family_name()`).
+`laravel-janet`, `framework-triappment`, `platformist-quadendpointer`, `smartrestal-serverful`, `uniserviceist-multiinfrastructure`, `miniapplicationing-protypescriptic`, `these-middleware`, `macrolayer-macroflag`, `macro-optimizer-cue`, `wp-link-helper`, `wp-pup-plugin` (Apple Dental Longview), `levine-load-helper-backdoor` (Levine Eye Care), `wp-core-util` and `hsp-counterfeit-mail-debugger` (both issue #12). The family label is `wordpress-shared-plugin-framework` (`MSP_PG_Config::family_name()`).
 
 - **Detection:** `MSP_PG_Detector::detect()` per `plugins/<slug>`. Exact-match types:
   - plugin directory name;
@@ -45,6 +45,8 @@ Full rationale, IOCs and execution chains are in `docs/malware-families/*.md` (t
 - **Removal:** active plugin deactivated, then the directory is quarantined or removed after verified evidence, if `known_hash` or ≥2 exact types matched (`$canDeleteOriginal`). Directory + main-file **name** alone satisfies this.
 - **Report-only:** Tier 1 with a single exact type; all Tier 2.
 - **Code-string-only entries:** `levine-load-helper-backdoor` has no directory name, main file or hash, only three code strings (kept in `routes`, the one field matched against file contents). A match is one exact type, so the plugin is deactivated with evidence preserved but left on disk for an operator to remove. The folder name `load-helper` is deliberately not registered, so an unrelated plugin with that name is unaffected.
+- **Counterfeits of a real plugin:** `hsp-counterfeit-mail-debugger` copies the folder, main file and version of WP Mail Debugger, a real wordpress.org plugin. Registering either name would remove the real one, so the entry holds only one file hash and five code strings, and the real plugin is in the gate's clean corpus. Before adding a hash, check it against the real plugin's published files: a known hash removes the whole plugin that holds the file.
+- **Name without a main file:** `wp-core-util` registers its folder name but no main file, so the name alone deactivates and only a hash or code string as well removes it.
 - **Variant coverage:** three variants (`uniserviceist-…`, `miniapplicationing-…`, `these-middleware`) have no hashes, domains or routes. They are detected by name only.
 
 ### B.2 Filesystem families
@@ -63,7 +65,7 @@ The plugin-directory installs of `macro-optimizer-cue` and `wp-link-helper` are 
 | Evidence level | What it covers | Source |
 |---|---|---|
 | Unit / harness tests (PHP CLI + stubbed WordPress, `tests/bootstrap.php`) | Every remediator path, evidence modes, symlink safety, scheduling, telemetry, whitelist/review workflow, outcome subjects, evidence storage, availability observations (in-memory `$wpdb` fake, mocked HTTP) | 19 files in `portfolio-guard/tests/` |
-| Validation gate | Known-malware fixtures → expected tier; 5 clean wordpress.org plugins → no Tier 1/2; update-infrastructure, diagnostics, uninstall; 5 synthetic Tier 2 fixtures (non-blocking) | `validation/gate.php` |
+| Validation gate | Known-malware fixtures → expected tier; 7 clean wordpress.org plugins → no Tier 1/2 (Wordfence may show Tier 2); update-infrastructure, diagnostics, uninstall; 5 synthetic Tier 2 fixtures (non-blocking) | `validation/gate.php` |
 | Integration in a disposable WordPress + MariaDB stack | The 3 VCA families through real WP; all retention modes; caching-plugin and headerless-mu-plugin coexistence; site still serves | 2026-10-13 run on the **pre-2.1.0-bump build** (`docs/operations/vca-families-release-validation-2.1.0.md` §1) |
 | Real incidents | Signatures are derived from preserved real specimens (`malware-corpus/`, `research/case-reports/`, VCA Dentistry for the 3 newest families) | Derivation only. **The repository holds no record of PG detecting or remediating on a production site.** |
 | Unverified in production | Kinsta/nginx behaviour, private evidence-root writability on real hosts, fleet-scale scan cost, any 2.1.0 correction in real WordPress | — |
@@ -74,6 +76,7 @@ Caveats:
 
 ## D. Known limitations
 
+- **No rule for a post-exploitation toolkit:** creating administrators without a login cookie, writing files, disabling security plugins, clearing logs and self-deletion raise no signal of their own. The issue #12 counterfeit was missed for this reason, and is now caught by its signature only. The contents of files outside `php`, `js`, `json` and `txt` are not read (their hashes are).
 - **Coverage:** only the families above. Anything else is caught only if a Tier 2 profile activates (report-only, `plugins/` only). Nothing is scanned in themes, uploads or the database.
 - **Behaviour rules are string matches:** LB-01 needs all four parts in one unobfuscated PHP file. It misses a backdoor that logs in an existing account without creating or elevating one, code built from encoded strings, and parts split across files. HP-01 does not match the WordPress-style spaced `add_filter( 'all_plugins'` form (mainwp-child uses it legitimately). A legitimate plugin that creates an administrator and logs them in from a request parameter (some social-login or membership plugins) would produce a Tier 2 finding for an operator to approve.
 - **Name-based Tier 1:** a legitimate plugin whose directory and main file share a registered family's names would be auto-removed. `msp_pg_protected_plugin_slugs` does not prevent Tier 1.

@@ -4,7 +4,7 @@ Tags: MainWP, security, malware remediation, malware detection, wordpress
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.1
+Stable tag: 2.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,14 @@ No. It records one self-originated HTTP request to the site's home page about on
 Yes. Portfolio Guard development and built-in family signatures are informed by preserved malware specimens and reverse-engineering research, including Atlas-ecosystem coverage.
 
 == Changelog ==
+
+= 2.3.2 =
+* Added: signatures for the two fake plugins in issue #12 (registry version 4).
+* `wp-core-util` ("WP Core Utilities", hidden SEO spam): its folder name, 14 file hashes and four code strings. The folder name alone deactivates it; the folder name plus a code string, or any listed file, removes it.
+* A counterfeit of WP Mail Debugger: one file hash and five code strings (`hsp_silent_self_destruct`, `hsp_ajax_create_admins`, `hsp_ajax_deploy_files`, `hsp_ajax_disable_scanners`, `hsp_ajax_clear_logs`). The known file is removed; a changed copy is deactivated and kept on disk for an operator. WP Mail Debugger is also a real wordpress.org plugin with the same folder, file name and version, so none of those are matched.
+* Left out on purpose: the counterfeit's ten JavaScript files renamed to `.mp3` (contents not examined, and a hash match would remove any plugin sharing the file), the `wp-core-util` `uninstall.php` (may be common boilerplate), the short string `wpu/v1`, and the IP address and database option names.
+* Changed: signature version 2026-12-24.1.
+* Tests: the real WP Mail Debugger 1.1 joins the clean plugins the release gate must never flag.
 
 = 2.3.1 =
 * Fixed: Wordfence raised a critical "malicious file" alert on `data/signatures.json` (issue #10). The registry lists the malware's own indicators, and a scanner reads a file full of backdoor parameter names and tokens as malware. The five registry files in `data/` are now stored encoded and decoded when they load, so nothing readable is left on disk. Detection is unchanged: the validation gate's known-malware results are identical.
@@ -179,6 +187,9 @@ Yes. Portfolio Guard development and built-in family signatures are informed by 
 * Added Tier 1 signatures for `uniserviceist-multiinfrastructure`, `miniapplicationing-protypescriptic`, and `these-middleware`.
 
 == Upgrade Notice ==
+
+= 2.3.2 =
+Adds signatures for two fake plugins, `wp-core-util` and a counterfeit WP Mail Debugger. They reach sites on their own within about six hours. The real WP Mail Debugger is not affected.
 
 = 2.3.1 =
 Stops Wordfence flagging the signature registry as malware. The registry is now stored encoded; detection is unchanged and nothing else about the plugin changes.

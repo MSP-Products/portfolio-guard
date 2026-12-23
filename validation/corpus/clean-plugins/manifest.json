@@ -50,6 +50,14 @@
       "fixture_dir": "wordfence-9.1.0",
       "notes": "Security plugin on the trusted list. Heuristics give it Tier 2 (same on main, before these changes), which the trusted list suppresses in a real scan; it must never show an exact match.",
       "trusted_tier2_allowed": true
+    },
+    {
+      "plugin_slug": "wp-mail-debugger",
+      "version": "1.1",
+      "source_url": "https://downloads.wordpress.org/plugin/wp-mail-debugger.1.1.zip",
+      "sha256_zip": "1443f1036310965702e44f6c926abd4532b9ba49a993d5c29bb317aae8d1cfab",
+      "fixture_dir": "wp-mail-debugger-1.1",
+      "notes": "The real plugin that the hsp-counterfeit-mail-debugger malware copies: same folder, main file and version (issue #12). It must never be detected."
     }
   ]
 }

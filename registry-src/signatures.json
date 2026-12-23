@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "registry_version": 3,
+  "registry_version": 4,
   "variants": {
     "laravel-janet": {
       "slug": "laravel-janet",
@@ -219,6 +219,52 @@
         "LOADHELPER_SVC_LOGIN",
         "LoadHelper::handle_sync",
         "load_helper_sync_token"
+      ],
+      "backdoors": [],
+      "ioc_strings": []
+    },
+    "wp-core-util": {
+      "slug": "wp-core-util",
+      "main_file": "",
+      "hashes": [
+        "0DF356C1267306D21737EB72E76614B54243C0F329DAF381C9DA235AF98FDAD3",
+        "2FF8C7C741691BB9A5A36CF6AF3C2BB3F87348C9269488FB82DD3CFF4BEAA802",
+        "3229BF616D6C995027009831DAA7DB6BDCD018528C8D35EDFD76FC37A3B7F1EE",
+        "45DFB217CC972985A6222F0A542ABDFE069B9826CB8EC1365107E3E094EBA06A",
+        "473FA96701C76F029BB76909033BC2E4B6BAA571997841BCCA0AFF5FAF9BD58F",
+        "51669C8AEE86E90B8A1B8DCB040785D06C228D2EA42C6B112939224F7728A2FE",
+        "58354B3AC3051A15D322A620603C893A7B4F46FBFABCA17370E23E6BE3B129D9",
+        "5F54AA93D29A72D06EDCA08B4C1CE3DCC51B20FB392B232EE832DFCBFB641F06",
+        "6227DFE353EFE6CE88E1C20B8820D73D292B98EBCE269E3FF7EF736F903827EB",
+        "6273AEE1C7B785ADE7369563FCECBF060DC24E63B6C3F2A0F879B12A2FE1498C",
+        "66972F597878C7D47D86607A6AF743AB1F4F79448B78B87E079C73091758CB08",
+        "6AA71EAE10B1C832AF221706494578486567608BB8DC8C5FED901C8DF94A3F53",
+        "75D7F8F307D4BDC825CA5E5F339C7314CFE4E322788A6D102ABF86D72FA60FFA",
+        "80CD142D5EB24DD17FD04F7FF5C3955D2BEF17876B9B35D14972E28271FB3FFD"
+      ],
+      "domains": [],
+      "routes": [
+        "wpccpu/v1",
+        "WPU_DEFAULT_API_KEY",
+        "wpu-virtual-post",
+        "sitemap-wpu.xml"
+      ],
+      "backdoors": [],
+      "ioc_strings": []
+    },
+    "hsp-counterfeit-mail-debugger": {
+      "slug": "hsp-counterfeit-mail-debugger",
+      "main_file": "",
+      "hashes": [
+        "B297C0E175CE6A54B29D9F25D062D2154823B401335502652C5A5BF6BEB5CFE6"
+      ],
+      "domains": [],
+      "routes": [
+        "hsp_silent_self_destruct",
+        "hsp_ajax_create_admins",
+        "hsp_ajax_deploy_files",
+        "hsp_ajax_disable_scanners",
+        "hsp_ajax_clear_logs"
       ],
       "backdoors": [],
       "ioc_strings": []
