@@ -1,8 +1,8 @@
 Portfolio Guard 2.0.2 — Behavior Classifier Calibration Report
-Generated: 2026-11-09 18:52:37 UTC
+Generated: 2026-12-23 20:12:32 UTC
 
 Classifier version:    2026-11-09.1
-Signature version:     2026-11-09.1
+Signature version:     2026-12-24.1
 
 
 ========================================================================
@@ -503,6 +503,49 @@ CORPUS: CLEAN PLUGINS
 
   ** ACTIVATED PROFILES: persistence, payload-delivery, operator-access, stealth **
 
+--- wp-mail-debugger-1.1 ---
+  Signals extracted: 3
+
+  Profile: persistence (Persistence)
+    Score:     35 / 85  |  not activated
+    Present signals:
+      + FC-01  (weight 20)
+          file: src/App/REST/EmailsController.php
+          matched: register_rest_route(
+      + SP-01  (weight 15)
+          file: assets
+          matched: directory:assets, file:Runnable.php
+
+  Profile: command-and-control (Command & Control)
+    Score:     30 / 100  |  not activated
+    Present signals:
+      + FC-01  (weight 30)
+          file: src/App/REST/EmailsController.php
+          matched: register_rest_route(
+
+  Profile: payload-delivery (Payload Delivery)
+    Score:     35 / 50  |  not activated
+    Present signals:
+      + SP-01  (weight 20)
+          file: assets
+          matched: directory:assets, file:Runnable.php
+      + FC-07  (weight 15)
+          file: src/Infrastructure/AssetManager/WPAssetManager.php
+          matched: wp_register_script(
+
+  Profile: operator-access (Operator Access)
+    Score:     0 / 65  |  not activated
+    Present signals: (none)
+
+  Profile: stealth (Stealth)
+    Score:     20 / 60  |  not activated
+    Present signals:
+      + FC-01  (weight 20)
+          file: src/App/REST/EmailsController.php
+          matched: register_rest_route(
+
+  Result: CLEAN (no profiles activated)
+
 --- wp-mail-smtp-4.1.0 ---
   Signals extracted: 39
 
@@ -641,8 +684,8 @@ CORPUS: CLEAN PLUGINS
 ========================================================================
 CLEAN PLUGINS SUMMARY
 ========================================================================
-  Total plugins: 6
-  False positives: 1 / 6
+  Total plugins: 7
+  False positives: 1 / 7
 
   False positives list:
     - wordfence-9.1.0: persistence, payload-delivery, operator-access, stealth
@@ -652,6 +695,31 @@ CORPUS: KNOWN MALWARE
 ========================================================================
 
 --- framework-triappment ---
+  Signals extracted: 0
+
+  Profile: persistence (Persistence)
+    Score:     0 / 85  |  not activated
+    Present signals: (none)
+
+  Profile: command-and-control (Command & Control)
+    Score:     0 / 100  |  not activated
+    Present signals: (none)
+
+  Profile: payload-delivery (Payload Delivery)
+    Score:     0 / 50  |  not activated
+    Present signals: (none)
+
+  Profile: operator-access (Operator Access)
+    Score:     0 / 65  |  not activated
+    Present signals: (none)
+
+  Profile: stealth (Stealth)
+    Score:     0 / 60  |  not activated
+    Present signals: (none)
+
+  Result: CLEAN (no profiles activated)
+
+--- hsp-counterfeit-mail-debugger ---
   Signals extracted: 0
 
   Profile: persistence (Persistence)
@@ -901,6 +969,31 @@ CORPUS: KNOWN MALWARE
 
   Result: CLEAN (no profiles activated)
 
+--- wp-core-util ---
+  Signals extracted: 0
+
+  Profile: persistence (Persistence)
+    Score:     0 / 85  |  not activated
+    Present signals: (none)
+
+  Profile: command-and-control (Command & Control)
+    Score:     0 / 100  |  not activated
+    Present signals: (none)
+
+  Profile: payload-delivery (Payload Delivery)
+    Score:     0 / 50  |  not activated
+    Present signals: (none)
+
+  Profile: operator-access (Operator Access)
+    Score:     0 / 65  |  not activated
+    Present signals: (none)
+
+  Profile: stealth (Stealth)
+    Score:     0 / 60  |  not activated
+    Present signals: (none)
+
+  Result: CLEAN (no profiles activated)
+
 --- wp-link-helper ---
   Signals extracted: 0
 
@@ -954,8 +1047,8 @@ CORPUS: KNOWN MALWARE
 ========================================================================
 KNOWN MALWARE SUMMARY
 ========================================================================
-  Total plugins: 12
-  False positives: 0 / 12
+  Total plugins: 14
+  False positives: 0 / 14
 
 ========================================================================
 CORPUS: SYNTHETIC BEHAVIOUR FIXTURES

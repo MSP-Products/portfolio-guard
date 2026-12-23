@@ -53,7 +53,7 @@ class MSP_PG_Config
 
     public static function signature_version()
     {
-        return apply_filters('msp_pg_signature_version', '2026-11-09.1');
+        return apply_filters('msp_pg_signature_version', '2026-12-24.1');
     }
 
     public static function heuristic_version()
