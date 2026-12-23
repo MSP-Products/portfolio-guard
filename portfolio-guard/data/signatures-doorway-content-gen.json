@@ -1,14 +1,6 @@
 {
-  "schema_version": 1,
-  "registry_version": 1,
-  "family": {
-    "id": "pg-doorway-content-gen",
-    "display_name": "PG-DoorwayContentGenerator",
-    "description": "Unrelated third tool recovered alongside the SC and WP Link Helper incidents at the same site: a plain, unobfuscated loose PHP file (observed as the generic 'page.php') that accepts bulk .txt file uploads and programmatically creates WordPress pages/posts directly against $wpdb, rewriting marked-up anchor text into injected links -- a black-hat SEO 'doorway content' / PBN link-injection generator. No obfuscation, no shared infrastructure, no shared coding convention with either SC or WP Link Helper -- tracked as its own family rather than folded into either (see docs/malware-families/PG-DoorwayContentGenerator.md)."
-  },
-  "known_payload_hashes_sha256": [
-    "BA9C2B0397AC5BE9748AFB60E69C312459C32DD974E5F70DA5D12912723B62D1"
-  ],
-  "known_domains": [],
-  "notes": "Detection is intentionally content-structure based, not filename-based ('page.php' is a generic name with legitimate WordPress template-file uses). The signature requires co-occurrence of a $_FILES[<bulk upload field>] handler with a direct $wpdb post/page insert and an anchor-text-rewrite pattern in the same file -- see docs/malware-families/PG-DoorwayContentGenerator.md 'Signature rationale'."
+    "schema_version": 1,
+    "encoding": "base64",
+    "registry_version": 1,
+    "payload": "eyJzY2hlbWFfdmVyc2lvbiI6MSwicmVnaXN0cnlfdmVyc2lvbiI6MSwiZmFtaWx5Ijp7ImlkIjoicGctZG9vcndheS1jb250ZW50LWdlbiIsImRpc3BsYXlfbmFtZSI6IlBHLURvb3J3YXlDb250ZW50R2VuZXJhdG9yIiwiZGVzY3JpcHRpb24iOiJVbnJlbGF0ZWQgdGhpcmQgdG9vbCByZWNvdmVyZWQgYWxvbmdzaWRlIHRoZSBTQyBhbmQgV1AgTGluayBIZWxwZXIgaW5jaWRlbnRzIGF0IHRoZSBzYW1lIHNpdGU6IGEgcGxhaW4sIHVub2JmdXNjYXRlZCBsb29zZSBQSFAgZmlsZSAob2JzZXJ2ZWQgYXMgdGhlIGdlbmVyaWMgJ3BhZ2UucGhwJykgdGhhdCBhY2NlcHRzIGJ1bGsgLnR4dCBmaWxlIHVwbG9hZHMgYW5kIHByb2dyYW1tYXRpY2FsbHkgY3JlYXRlcyBXb3JkUHJlc3MgcGFnZXMvcG9zdHMgZGlyZWN0bHkgYWdhaW5zdCAkd3BkYiwgcmV3cml0aW5nIG1hcmtlZC11cCBhbmNob3IgdGV4dCBpbnRvIGluamVjdGVkIGxpbmtzIC0tIGEgYmxhY2staGF0IFNFTyAnZG9vcndheSBjb250ZW50JyAvIFBCTiBsaW5rLWluamVjdGlvbiBnZW5lcmF0b3IuIE5vIG9iZnVzY2F0aW9uLCBubyBzaGFyZWQgaW5mcmFzdHJ1Y3R1cmUsIG5vIHNoYXJlZCBjb2RpbmcgY29udmVudGlvbiB3aXRoIGVpdGhlciBTQyBvciBXUCBMaW5rIEhlbHBlciAtLSB0cmFja2VkIGFzIGl0cyBvd24gZmFtaWx5IHJhdGhlciB0aGFuIGZvbGRlZCBpbnRvIGVpdGhlciAoc2VlIGRvY3MvbWFsd2FyZS1mYW1pbGllcy9QRy1Eb29yd2F5Q29udGVudEdlbmVyYXRvci5tZCkuIn0sImtub3duX3BheWxvYWRfaGFzaGVzX3NoYTI1NiI6WyJCQTlDMkIwMzk3QUM1QkU5NzQ4QUZCNjBFNjlDMzEyNDU5QzMyREQ5NzRFNUY3MERBNUQxMjkxMjcyM0I2MkQxIl0sImtub3duX2RvbWFpbnMiOltdLCJub3RlcyI6IkRldGVjdGlvbiBpcyBpbnRlbnRpb25hbGx5IGNvbnRlbnQtc3RydWN0dXJlIGJhc2VkLCBub3QgZmlsZW5hbWUtYmFzZWQgKCdwYWdlLnBocCcgaXMgYSBnZW5lcmljIG5hbWUgd2l0aCBsZWdpdGltYXRlIFdvcmRQcmVzcyB0ZW1wbGF0ZS1maWxlIHVzZXMpLiBUaGUgc2lnbmF0dXJlIHJlcXVpcmVzIGNvLW9jY3VycmVuY2Ugb2YgYSAkX0ZJTEVTWzxidWxrIHVwbG9hZCBmaWVsZD5dIGhhbmRsZXIgd2l0aCBhIGRpcmVjdCAkd3BkYiBwb3N0L3BhZ2UgaW5zZXJ0IGFuZCBhbiBhbmNob3ItdGV4dC1yZXdyaXRlIHBhdHRlcm4gaW4gdGhlIHNhbWUgZmlsZSAtLSBzZWUgZG9jcy9tYWx3YXJlLWZhbWlsaWVzL1BHLURvb3J3YXlDb250ZW50R2VuZXJhdG9yLm1kICdTaWduYXR1cmUgcmF0aW9uYWxlJy4ifQ=="
 }

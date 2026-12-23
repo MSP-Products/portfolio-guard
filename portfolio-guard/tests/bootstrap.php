@@ -640,6 +640,7 @@ if (!function_exists('settings_errors')) {
 }
 
 require_once dirname(__DIR__) . '/includes/class-msp-pg-config.php';
+require_once dirname(__DIR__) . '/includes/class-msp-pg-registry-codec.php';
 require_once dirname(__DIR__) . '/includes/class-msp-pg-signatures.php';
 require_once dirname(__DIR__) . '/includes/class-msp-pg-clonedoorway-signatures.php';
 require_once dirname(__DIR__) . '/includes/class-msp-pg-utils.php';

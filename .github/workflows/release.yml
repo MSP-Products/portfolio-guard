@@ -24,6 +24,12 @@ jobs:
           extensions: zip
           coverage: none
 
+      - name: Check shipped registries are encoded and current
+        shell: pwsh
+        run: |
+          php portfolio-guard/scripts/encode-registry.php --check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
       - name: Extract version from tag
         id: version
         shell: pwsh
@@ -92,7 +98,9 @@ jobs:
             exit 1
           }
 
-          Copy-Item "portfolio-guard/data/signatures.json" "releases/portfolio-guard/signatures.json"
+          # The feed publishes the plain registry (the manifest signs its plain bytes); only
+          # the copy a site keeps on disk is encoded.
+          Copy-Item "registry-src/signatures.json" "releases/portfolio-guard/signatures.json"
 
           $signaturesUrl  = "https://github.com/$repo/releases/download/$tag/signatures.json"
           $signaturesPath = "releases/portfolio-guard/signatures.json"

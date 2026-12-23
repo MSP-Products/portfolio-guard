@@ -1,32 +1,6 @@
 {
-  "schema_version": 1,
-  "registry_version": 1,
-  "family": {
-    "id": "pg-wp-link-helper",
-    "display_name": "PG-WPLinkHelper",
-    "description": "Unobfuscated WordPress malware kit (fabricated identity 'WP Link Helper') implementing HMAC-signed remote command handling, worm-style lateral spread to sibling WordPress installs on the same host, link/content injection, and persistence via a headerless mu-plugin (self-reinstalls from a signed remote ZIP on a shutdown hook) plus a WLH_Vault class that stashes its own PHP source inside a wp_<24-hex> option deterministically derived from DB_NAME and ABSPATH. First characterized from the vcadentistry forensic specimen (see docs/malware-families/PG-WPLinkHelper.md)."
-  },
-  "known_payload_hashes_sha256": [
-    "5FC7A12AD306B66C51FAD97F5619C3F6C61368A97EC352B2609239469BCB1B86"
-  ],
-  "known_domains": [
-    "cachelayer.top"
-  ],
-  "ioc_strings": [
-    "WLH_REMOTE_URL",
-    "WLH_HANDSHAKE",
-    "wlh_health_event",
-    "wlh_15min",
-    "WLH_Vault",
-    "WLH_Client",
-    "WLH_Cron",
-    "WLH_Adopt",
-    "WLH_Recovery_Installer"
-  ],
-  "structural": {
-    "backup_dir_name_pattern": "^wp-[0-9a-f]{8,16}-prev$",
-    "vault_option_name_min_matches": 2,
-    "vault_option_name_tokens": ["ABSPATH", "DB_NAME"]
-  },
-  "notes": "known_domains/cachelayer.top is the base64-decoded value of the WLH_REMOTE_URL constant observed in wlh-config.php; WLH_HANDSHAKE is a per-deployment pre-shared secret and is NOT used as a signature (it changes across victims). ioc_strings are plain-text class/constant/cron names -- unlike PG-SC-MacroOptimizerCue, this family's code is not obfuscated, so literal-string signatures are reliable here. Per explicit mission guidance: a bare wp_[0-9a-f]{24} WordPress option name must NEVER be treated as a standalone indicator of this family (it is deliberately indistinguishable from an ordinary plugin option by name alone); it is only corroborating once one of the file-level signatures above has already fired."
+    "schema_version": 1,
+    "encoding": "base64",
+    "registry_version": 1,
+    "payload": "eyJzY2hlbWFfdmVyc2lvbiI6MSwicmVnaXN0cnlfdmVyc2lvbiI6MSwiZmFtaWx5Ijp7ImlkIjoicGctd3AtbGluay1oZWxwZXIiLCJkaXNwbGF5X25hbWUiOiJQRy1XUExpbmtIZWxwZXIiLCJkZXNjcmlwdGlvbiI6IlVub2JmdXNjYXRlZCBXb3JkUHJlc3MgbWFsd2FyZSBraXQgKGZhYnJpY2F0ZWQgaWRlbnRpdHkgJ1dQIExpbmsgSGVscGVyJykgaW1wbGVtZW50aW5nIEhNQUMtc2lnbmVkIHJlbW90ZSBjb21tYW5kIGhhbmRsaW5nLCB3b3JtLXN0eWxlIGxhdGVyYWwgc3ByZWFkIHRvIHNpYmxpbmcgV29yZFByZXNzIGluc3RhbGxzIG9uIHRoZSBzYW1lIGhvc3QsIGxpbmsvY29udGVudCBpbmplY3Rpb24sIGFuZCBwZXJzaXN0ZW5jZSB2aWEgYSBoZWFkZXJsZXNzIG11LXBsdWdpbiAoc2VsZi1yZWluc3RhbGxzIGZyb20gYSBzaWduZWQgcmVtb3RlIFpJUCBvbiBhIHNodXRkb3duIGhvb2spIHBsdXMgYSBXTEhfVmF1bHQgY2xhc3MgdGhhdCBzdGFzaGVzIGl0cyBvd24gUEhQIHNvdXJjZSBpbnNpZGUgYSB3cF88MjQtaGV4PiBvcHRpb24gZGV0ZXJtaW5pc3RpY2FsbHkgZGVyaXZlZCBmcm9tIERCX05BTUUgYW5kIEFCU1BBVEguIEZpcnN0IGNoYXJhY3Rlcml6ZWQgZnJvbSB0aGUgdmNhZGVudGlzdHJ5IGZvcmVuc2ljIHNwZWNpbWVuIChzZWUgZG9jcy9tYWx3YXJlLWZhbWlsaWVzL1BHLVdQTGlua0hlbHBlci5tZCkuIn0sImtub3duX3BheWxvYWRfaGFzaGVzX3NoYTI1NiI6WyI1RkM3QTEyQUQzMDZCNjZDNTFGQUQ5N0Y1NjE5QzNGNkM2MTM2OEE5N0VDMzUyQjI2MDkyMzk0NjlCQ0IxQjg2Il0sImtub3duX2RvbWFpbnMiOlsiY2FjaGVsYXllci50b3AiXSwiaW9jX3N0cmluZ3MiOlsiV0xIX1JFTU9URV9VUkwiLCJXTEhfSEFORFNIQUtFIiwid2xoX2hlYWx0aF9ldmVudCIsIndsaF8xNW1pbiIsIldMSF9WYXVsdCIsIldMSF9DbGllbnQiLCJXTEhfQ3JvbiIsIldMSF9BZG9wdCIsIldMSF9SZWNvdmVyeV9JbnN0YWxsZXIiXSwic3RydWN0dXJhbCI6eyJiYWNrdXBfZGlyX25hbWVfcGF0dGVybiI6Il53cC1bMC05YS1mXXs4LDE2fS1wcmV2JCIsInZhdWx0X29wdGlvbl9uYW1lX21pbl9tYXRjaGVzIjoyLCJ2YXVsdF9vcHRpb25fbmFtZV90b2tlbnMiOlsiQUJTUEFUSCIsIkRCX05BTUUiXX0sIm5vdGVzIjoia25vd25fZG9tYWlucy9jYWNoZWxheWVyLnRvcCBpcyB0aGUgYmFzZTY0LWRlY29kZWQgdmFsdWUgb2YgdGhlIFdMSF9SRU1PVEVfVVJMIGNvbnN0YW50IG9ic2VydmVkIGluIHdsaC1jb25maWcucGhwOyBXTEhfSEFORFNIQUtFIGlzIGEgcGVyLWRlcGxveW1lbnQgcHJlLXNoYXJlZCBzZWNyZXQgYW5kIGlzIE5PVCB1c2VkIGFzIGEgc2lnbmF0dXJlIChpdCBjaGFuZ2VzIGFjcm9zcyB2aWN0aW1zKS4gaW9jX3N0cmluZ3MgYXJlIHBsYWluLXRleHQgY2xhc3MvY29uc3RhbnQvY3JvbiBuYW1lcyAtLSB1bmxpa2UgUEctU0MtTWFjcm9PcHRpbWl6ZXJDdWUsIHRoaXMgZmFtaWx5J3MgY29kZSBpcyBub3Qgb2JmdXNjYXRlZCwgc28gbGl0ZXJhbC1zdHJpbmcgc2lnbmF0dXJlcyBhcmUgcmVsaWFibGUgaGVyZS4gUGVyIGV4cGxpY2l0IG1pc3Npb24gZ3VpZGFuY2U6IGEgYmFyZSB3cF9bMC05YS1mXXsyNH0gV29yZFByZXNzIG9wdGlvbiBuYW1lIG11c3QgTkVWRVIgYmUgdHJlYXRlZCBhcyBhIHN0YW5kYWxvbmUgaW5kaWNhdG9yIG9mIHRoaXMgZmFtaWx5IChpdCBpcyBkZWxpYmVyYXRlbHkgaW5kaXN0aW5ndWlzaGFibGUgZnJvbSBhbiBvcmRpbmFyeSBwbHVnaW4gb3B0aW9uIGJ5IG5hbWUgYWxvbmUpOyBpdCBpcyBvbmx5IGNvcnJvYm9yYXRpbmcgb25jZSBvbmUgb2YgdGhlIGZpbGUtbGV2ZWwgc2lnbmF0dXJlcyBhYm92ZSBoYXMgYWxyZWFkeSBmaXJlZC4ifQ=="
 }

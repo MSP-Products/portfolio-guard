@@ -101,7 +101,7 @@ class MSP_PG_ClonedDoorway_Signatures
             return;
         }
 
-        $data = @json_decode($raw, true);
+        $data = MSP_PG_RegistryCodec::decode($raw);
         if (!is_array($data) || !isset($data['schema_version']) || $data['schema_version'] !== 1) {
             return;
         }

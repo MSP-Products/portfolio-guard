@@ -4,7 +4,7 @@ Tags: MainWP, security, malware remediation, malware detection, wordpress
 Requires at least: 5.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,13 @@ No. It records one self-originated HTTP request to the site's home page about on
 Yes. Portfolio Guard development and built-in family signatures are informed by preserved malware specimens and reverse-engineering research, including Atlas-ecosystem coverage.
 
 == Changelog ==
+
+= 2.3.1 =
+* Fixed: Wordfence raised a critical "malicious file" alert on `data/signatures.json` (issue #10). The registry lists the malware's own indicators, and a scanner reads a file full of backdoor parameter names and tokens as malware. The five registry files in `data/` are now stored encoded and decoded when they load, so nothing readable is left on disk. Detection is unchanged: the validation gate's known-malware results are identical.
+* Fixed: the copy of the registry the plugin downloads into `wp-content/uploads/portfolio-guard/` is written encoded as well, and a plain copy left by an earlier version is rewritten encoded the first time the plugin loads it.
+* Unchanged: the signature update feed still publishes the plain registry, so sites on 2.3.0 and earlier keep updating normally. An encoded registry left in uploads after a downgrade is ignored by 2.3.0, which runs on its own bundled registry until a newer registry is published.
+* Changed (developers): the registry sources live in `registry-src/` and `data/` is generated from them with `php portfolio-guard/scripts/encode-registry.php`. The release build fails if `data/` is out of date, and the package test fails if a registry in the ZIP is readable.
+* Tests: a new test covers the codec, damaged files, the loaders, the updater and the shipped files.
 
 = 2.3.0 =
 * Added: signatures for two new incidents (registry version 3). The Apple Dental Longview fake plugin `wp-pup-plugin` (primary file `aggregate-smart.php`, six file hashes, REST namespace and AJAX action names) is now confirmed malware and is removed. The Levine Eye Care login backdoor is now identified by three code strings from its fake `load-helper` plugin (`LOADHELPER_SVC_LOGIN`, `LoadHelper::handle_sync`, `load_helper_sync_token`). Because that match has no known hash or second kind of match, the plugin is deactivated and its evidence preserved, but it is left on disk for an operator to delete. The folder name `load-helper` alone is not matched, so a legitimate plugin with that name is unaffected.
@@ -172,6 +179,9 @@ Yes. Portfolio Guard development and built-in family signatures are informed by 
 * Added Tier 1 signatures for `uniserviceist-multiinfrastructure`, `miniapplicationing-protypescriptic`, and `these-middleware`.
 
 == Upgrade Notice ==
+
+= 2.3.1 =
+Stops Wordfence flagging the signature registry as malware. The registry is now stored encoded; detection is unchanged and nothing else about the plugin changes.
 
 = 2.3.0 =
 Adds signatures for the Apple Dental Longview and Levine Eye Care incidents (they reach sites on their own within about six hours) and a report-only login-backdoor behaviour rule. Nothing new is removed automatically except the Apple Dental plugin on a match.

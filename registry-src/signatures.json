@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "registry_version": 3,
+  "variants": {
+    "laravel-janet": {
+      "slug": "laravel-janet",
+      "main_file": "laravel-janet.php",
+      "hashes": [
+        "9B39B460C148C7177834C48A4B1C3D7FCB7C3A7BE9A4984857E8140B41E8FA17",
+        "D6213E5FF2903B65DC52C35749F74ABCD2437A432528A11078E25095E7949903"
+      ],
+      "domains": ["opertoraza.com"],
+      "routes": [],
+      "backdoors": [
+        {
+          "id_param": "triapplicational_unimicroservicesion",
+          "token_param": "projavascriptsion_applicational",
+          "token_value": "3hSf3XbHc93vvhTHlhwPEmbYUT94MBas"
+        }
+      ],
+      "ioc_strings": [
+        "fastreactic_nanomicroserviceing",
+        "tridatation_quicktypescriptal",
+        "wqugu3/s1wwptag.php"
+      ]
+    },
+    "framework-triappment": {
+      "slug": "framework-triappment",
+      "main_file": "framework-triappment.php",
+      "hashes": [
+        "94CB502F90FB51F152EC85557FED6E8AD90B70544496BF478C06625A367E114E",
+        "5C89B40B7C22112CEC4718BAAA9E6687869F7CDF1CCC89F3846863BC1D53914A"
+      ],
+      "domains": ["juioprtexi.com"],
+      "routes": ["framework-triappment-xk30rc/v1"],
+      "backdoors": [
+        {
+          "id_param": "microvueity_supercloudment",
+          "token_param": "micromicroserviceor_service",
+          "token_value": "JTMtIqkCSDDR3DnRt87r0cfs6176BQDp"
+        }
+      ],
+      "ioc_strings": [
+        "framework-triappment-xk30rc/v1",
+        "data-ph-pid",
+        "yhwb11/d5wffaqd.php"
+      ]
+    },
+    "platformist-quadendpointer": {
+      "slug": "platformist-quadendpointer",
+      "main_file": "platformist-quadendpointer.php",
+      "hashes": [
+        "3B748449290AD21806C864139A5583A8A0F1FB39D99F01CFD67568796B6081B4",
+        "CD13A26D7E26C788A6B0C2304196BC6A9794728AF2334DE0DD2B67CFA283F536"
+      ],
+      "domains": ["kiloporotolimo.com"],
+      "routes": ["platformist-quadendpointer-sxadtr/v1"],
+      "backdoors": [
+        {
+          "id_param": "ultraapping_provueive",
+          "token_param": "automicroserviceic_fastapplicational",
+          "token_value": "fS1YMEltDz1Elm9NzdQs3pOHTta3ypIr"
+        }
+      ],
+      "ioc_strings": [
+        "platformist-quadendpointer-sxadtr/v1",
+        "data-ph-pid",
+        "3paddm/5auul2bn.php"
+      ]
+    },
+    "smartrestal-serverful": {
+      "slug": "smartrestal-serverful",
+      "main_file": "smartrestal-serverful.php",
+      "hashes": [
+        "B0F24ED45B2F9048AE1E14065F30CB1C534786ACC81DAC74FA98F0917F783341",
+        "D8FDFFD8074B2E371D479E2E56D0F91E89BABAC8AADBBE5118CA5C62D2AA3344"
+      ],
+      "domains": ["opertoraza.com"],
+      "routes": [],
+      "backdoors": [
+        {
+          "id_param": "maxservice_automicroserviceist",
+          "token_param": "nanoserviceism_quickangularor",
+          "token_value": "MpoJjsJx8KtQfybFePKBRyFV1B1Mjkkj"
+        }
+      ],
+      "ioc_strings": [
+        "1ch325/1xjh0u6z.php",
+        "template_redirect",
+        "fastreactic_nanomicroserviceing"
+      ]
+    },
+    "uniserviceist-multiinfrastructure": {
+      "slug": "uniserviceist-multiinfrastructure",
+      "main_file": "uniserviceist-multiinfrastructure.php",
+      "hashes": [],
+      "domains": [],
+      "routes": [],
+      "backdoors": [],
+      "ioc_strings": [
+        "uniserviceist-multiinfrastructure.php"
+      ]
+    },
+    "miniapplicationing-protypescriptic": {
+      "slug": "miniapplicationing-protypescriptic",
+      "main_file": "miniapplicationing-protypescriptic.php",
+      "hashes": [],
+      "domains": [],
+      "routes": [],
+      "backdoors": [],
+      "ioc_strings": [
+        "miniapplicationing-protypescriptic.php"
+      ]
+    },
+    "these-middleware": {
+      "slug": "these-middleware",
+      "main_file": "these-middleware.php",
+      "hashes": [],
+      "domains": [],
+      "routes": [],
+      "backdoors": [],
+      "ioc_strings": [
+        "these-middleware.php"
+      ]
+    },
+    "macro-optimizer-cue": {
+      "slug": "macro-optimizer-cue",
+      "main_file": "macro-optimizer-cue.php",
+      "hashes": [
+        "3071142B12B8FF32F5C6963B1C2E4992795C71BA4624D08B61C7D828C3AE989B",
+        "38B924DE7C57BE3EFE9342380CEDF0613EC68272061561679DD4D4743EAC589F",
+        "2B6036A1168F2DB5837AEEC4DC7E8D6EBB82F8FA603E7ED5229A5B13BCCAEA06"
+      ],
+      "domains": [],
+      "routes": [],
+      "backdoors": [],
+      "ioc_strings": []
+    },
+    "wp-link-helper": {
+      "slug": "wp-link-helper",
+      "main_file": "wp-link-helper.php",
+      "hashes": [
+        "5FC7A12AD306B66C51FAD97F5619C3F6C61368A97EC352B2609239469BCB1B86"
+      ],
+      "domains": ["cachelayer.top"],
+      "routes": [],
+      "backdoors": [],
+      "ioc_strings": [
+        "WLH_REMOTE_URL",
+        "WLH_HANDSHAKE",
+        "wlh_health_event",
+        "WLH_Vault",
+        "WLH_Client"
+      ]
+    },
+    "macrolayer-macroflag": {
+      "slug": "macrolayer-macroflag",
+      "main_file": "macrolayer-macroflag.php",
+      "hashes": [
+        "782155B2EFFB65E5FA9DC61A3FE5FDA00DC85E10D134CEF295D1D4AFD4CDE979",
+        "AA8D562C458C2B672DEFAE29549FED424CEEABCFF5A54D65ED97F05BF463E4B2",
+        "6ED7B9973096FEA7AAC56DF5A52F0083F274234AB8228624F665C6BE074AE5CB",
+        "F2091D12D60116283DD1B911A07500F9F31D0A9337BE1B55675AFE8D57D469BB",
+        "B7B969FA8F79172EBECA9AF4F9297AEA138F7D795FBCDFEE99707ED41CAF3905",
+        "838B77A16D51EF256D84EF7AD0E74B6E13078BDA80D6B8EE4288288E4060EC3F",
+        "184602C92C67FB52E6E5EFCCF867F263766854F226A509F4CF77395E2BEB8E74",
+        "F0BB36D00322514C84204448DD0D0A791478390B67914E51A8A46EB712BC16F2",
+        "E004F800ECFD942334F6813CD91DBFFAE13ABB50FB699934DE466041CF1D5123",
+        "DCF329F240A919A9EB4CDB50CD54CA0C19C0EBEA558D533B3546311A09A43976",
+        "43A7BE8205FB247EBBCBD66803564CBE4795CC3A9C59B798848F7ED523DB099B",
+        "A01409A673418A35660B4041260BE3A0F546E999383EBEF176F11CA2C8FC6DC2",
+        "324C27F3CF8932FCB6A487F00A3AF59142FEA6C64433FBDD8D79DCA226059E95",
+        "48DE25ED74CDBF9D114462A0DF9AC22F9C776F0631B195C46CEE5B83957DF591"
+      ],
+      "domains": [
+        "grojechootiosta.com",
+        "dosiofioko.com"
+      ],
+      "routes": ["macrolayer-macroflag-3c6a523036d2/v1"],
+      "backdoors": [],
+      "ioc_strings": [
+        "data-ph-pid",
+        "cookie_bootstrap_9eae098c",
+        "cookie_ttl_16636943",
+        "cookie_click_a17ab164",
+        "update_stage_3c774ec8",
+        "validate_c7ab6222",
+        "bootstrap_a6e34ef6",
+        "1f49a175f17da6bedd4ab7d3",
+        "419b98e5fb04"
+      ]
+    },
+    "wp-pup-plugin": {
+      "slug": "wp-pup-plugin",
+      "main_file": "aggregate-smart.php",
+      "hashes": [
+        "7F63AED2B657BE2824E6E5E4739120846FC53D1FF4F257BBCC1041185175D394",
+        "45769D4B5271E0F82C6D96411DA46076EF4478C2CC59824DBF3A1A838D7EF11B",
+        "6A04CC82ED9824EB6F4DA77893F1BF9816C8070AA1809103D286F4AACA5715FB",
+        "1DD119CF6980D0D60C110E8773D65DC84AEE020521BEE1839B61BF283D7AF622",
+        "F265C894C4E3377A6E34E2A0FEFEEBD77A6FB62652F85F7D87FBF4298480CAA8",
+        "55892F3FC3BA6838B0F520F5908FAED5DA4E37A696D9618CC00C5472927156BD"
+      ],
+      "domains": [],
+      "routes": [
+        "aggregate-smart-b23258d37620/v1",
+        "validate_f195db03",
+        "bootstrap_f40fea78"
+      ],
+      "backdoors": [],
+      "ioc_strings": []
+    },
+    "levine-load-helper-backdoor": {
+      "slug": "levine-load-helper-backdoor",
+      "main_file": "",
+      "hashes": [],
+      "domains": [],
+      "routes": [
+        "LOADHELPER_SVC_LOGIN",
+        "LoadHelper::handle_sync",
+        "load_helper_sync_token"
+      ],
+      "backdoors": [],
+      "ioc_strings": []
+    }
+  },
+  "exact_ioc_strings": [
+    "wqugu3/s1wwptag.php",
+    "yhwb11/d5wffaqd.php",
+    "3paddm/5auul2bn.php",
+    "1ch325/1xjh0u6z.php",
+    "cookie_bootstrap_9eae098c",
+    "cookie_ttl_16636943",
+    "cookie_click_a17ab164",
+    "update_stage_3c774ec8",
+    "validate_c7ab6222",
+    "bootstrap_a6e34ef6",
+    "1f49a175f17da6bedd4ab7d3",
+    "419b98e5fb04",
+    "cookie_bootstrap_ca08d5b6",
+    "validate_f195db03",
+    "bootstrap_f40fea78"
+  ]
+}

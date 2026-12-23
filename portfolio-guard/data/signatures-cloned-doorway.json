@@ -1,27 +1,6 @@
 {
-  "schema_version": 1,
-  "registry_version": 1,
-  "family": {
-    "id": "pg-cloned-doorway",
-    "display_name": "PG-ClonedDoorway",
-    "description": "Self-replicating doorway/TDS dropper kit that plants identical .htaccess+index.php+cache.php triads in attacker-created directories and inside camouflaged same-named subdirectories of wp-admin/wp-includes, paired with a goto-obfuscated replacement of the WordPress root index.php and an optional loose cookie-gated remote loader at web root. First characterized from the sbkortho forensic specimen (see docs/malware-families/PG-ClonedDoorway.md)."
-  },
-  "known_htaccess_hashes_sha256": [
-    "5D8BE30FC9325CE035492239F3DC858B20464768AFF9062D600BA69A0CFEC2B0"
-  ],
-  "known_htaccess_hashes_md5": [
-    "4CBEF7CAB4E4D952871A850DBCF543D6"
-  ],
-  "known_domains": [
-    "hwb283v13v10.ement.rest"
-  ],
-  "known_auth_hash_constants": [
-    "961DEDFA0FC1F3C36BD89D9E43DE8BEC",
-    "461C241A2379DA8BE0C289562D4A056A"
-  ],
-  "structural": {
-    "clone_triad_required_files": [".htaccess", "index.php", "cache.php"],
-    "clone_triad_rule": "directory basename equals parent directory basename, and directory directly contains all clone_triad_required_files"
-  },
-  "notes": "known_domains and known_auth_hash_constants are supplementary exact-match bonuses tied to this specific specimen/campaign and are expected to change across deployments of this kit. They are NOT required for detection: the structural and token-level signatures in MSP_PG_ClonedDoorway_Signatures::* are the primary, deterministic, filename/variable-independent detections for this family."
+    "schema_version": 1,
+    "encoding": "base64",
+    "registry_version": 1,
+    "payload": "eyJzY2hlbWFfdmVyc2lvbiI6MSwicmVnaXN0cnlfdmVyc2lvbiI6MSwiZmFtaWx5Ijp7ImlkIjoicGctY2xvbmVkLWRvb3J3YXkiLCJkaXNwbGF5X25hbWUiOiJQRy1DbG9uZWREb29yd2F5IiwiZGVzY3JpcHRpb24iOiJTZWxmLXJlcGxpY2F0aW5nIGRvb3J3YXkvVERTIGRyb3BwZXIga2l0IHRoYXQgcGxhbnRzIGlkZW50aWNhbCAuaHRhY2Nlc3MraW5kZXgucGhwK2NhY2hlLnBocCB0cmlhZHMgaW4gYXR0YWNrZXItY3JlYXRlZCBkaXJlY3RvcmllcyBhbmQgaW5zaWRlIGNhbW91ZmxhZ2VkIHNhbWUtbmFtZWQgc3ViZGlyZWN0b3JpZXMgb2Ygd3AtYWRtaW4vd3AtaW5jbHVkZXMsIHBhaXJlZCB3aXRoIGEgZ290by1vYmZ1c2NhdGVkIHJlcGxhY2VtZW50IG9mIHRoZSBXb3JkUHJlc3Mgcm9vdCBpbmRleC5waHAgYW5kIGFuIG9wdGlvbmFsIGxvb3NlIGNvb2tpZS1nYXRlZCByZW1vdGUgbG9hZGVyIGF0IHdlYiByb290LiBGaXJzdCBjaGFyYWN0ZXJpemVkIGZyb20gdGhlIHNia29ydGhvIGZvcmVuc2ljIHNwZWNpbWVuIChzZWUgZG9jcy9tYWx3YXJlLWZhbWlsaWVzL1BHLUNsb25lZERvb3J3YXkubWQpLiJ9LCJrbm93bl9odGFjY2Vzc19oYXNoZXNfc2hhMjU2IjpbIjVEOEJFMzBGQzkzMjVDRTAzNTQ5MjIzOUYzREM4NThCMjA0NjQ3NjhBRkY5MDYyRDYwMEJBNjlBMENGRUMyQjAiXSwia25vd25faHRhY2Nlc3NfaGFzaGVzX21kNSI6WyI0Q0JFRjdDQUI0RTREOTUyODcxQTg1MERCQ0Y1NDNENiJdLCJrbm93bl9kb21haW5zIjpbImh3YjI4M3YxM3YxMC5lbWVudC5yZXN0Il0sImtub3duX2F1dGhfaGFzaF9jb25zdGFudHMiOlsiOTYxREVERkEwRkMxRjNDMzZCRDg5RDlFNDNERThCRUMiLCI0NjFDMjQxQTIzNzlEQThCRTBDMjg5NTYyRDRBMDU2QSJdLCJzdHJ1Y3R1cmFsIjp7ImNsb25lX3RyaWFkX3JlcXVpcmVkX2ZpbGVzIjpbIi5odGFjY2VzcyIsImluZGV4LnBocCIsImNhY2hlLnBocCJdLCJjbG9uZV90cmlhZF9ydWxlIjoiZGlyZWN0b3J5IGJhc2VuYW1lIGVxdWFscyBwYXJlbnQgZGlyZWN0b3J5IGJhc2VuYW1lLCBhbmQgZGlyZWN0b3J5IGRpcmVjdGx5IGNvbnRhaW5zIGFsbCBjbG9uZV90cmlhZF9yZXF1aXJlZF9maWxlcyJ9LCJub3RlcyI6Imtub3duX2RvbWFpbnMgYW5kIGtub3duX2F1dGhfaGFzaF9jb25zdGFudHMgYXJlIHN1cHBsZW1lbnRhcnkgZXhhY3QtbWF0Y2ggYm9udXNlcyB0aWVkIHRvIHRoaXMgc3BlY2lmaWMgc3BlY2ltZW4vY2FtcGFpZ24gYW5kIGFyZSBleHBlY3RlZCB0byBjaGFuZ2UgYWNyb3NzIGRlcGxveW1lbnRzIG9mIHRoaXMga2l0LiBUaGV5IGFyZSBOT1QgcmVxdWlyZWQgZm9yIGRldGVjdGlvbjogdGhlIHN0cnVjdHVyYWwgYW5kIHRva2VuLWxldmVsIHNpZ25hdHVyZXMgaW4gTVNQX1BHX0Nsb25lZERvb3J3YXlfU2lnbmF0dXJlczo6KiBhcmUgdGhlIHByaW1hcnksIGRldGVybWluaXN0aWMsIGZpbGVuYW1lL3ZhcmlhYmxlLWluZGVwZW5kZW50IGRldGVjdGlvbnMgZm9yIHRoaXMgZmFtaWx5LiJ9"
 }

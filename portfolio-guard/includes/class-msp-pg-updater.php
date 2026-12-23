@@ -143,15 +143,24 @@ class MSP_PG_Updater
             return false;
         }
 
-        if (@file_put_contents($tmpPath, $json) === false) {
+        // The feed is plain, and its signed SHA-256 was checked by the caller. The copy kept
+        // on disk is encoded: a readable registry in uploads is flagged as malware by
+        // Wordfence (see MSP_PG_RegistryCodec).
+        $stored = MSP_PG_RegistryCodec::encode($json);
+        if ($stored === null) {
+            error_log('MSP Portfolio Guard: registry could not be encoded for storage — aborting install.');
+            return false;
+        }
+
+        if (@file_put_contents($tmpPath, $stored) === false) {
             @unlink($tmpPath);
             error_log('MSP Portfolio Guard: could not write temporary registry file: ' . $tmpPath);
             return false;
         }
 
-        // Verify written bytes match the source before committing
+        // Verify written bytes match the encoded copy before committing
         $written = @file_get_contents($tmpPath);
-        if ($written === false || hash('sha256', $written) !== hash('sha256', $json)) {
+        if ($written === false || hash('sha256', $written) !== hash('sha256', $stored)) {
             @unlink($tmpPath);
             error_log('MSP Portfolio Guard: written registry bytes do not match source — aborting install.');
             return false;

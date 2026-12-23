@@ -116,6 +116,30 @@ foreach ($excludedPrefixes as $prefix) {
     }
 }
 
+// ── Shipped registries must be encoded ───────────────────────────────────────
+// A readable registry lists the malware's own indicators, and Wordfence flags it as
+// malware on every site that installs it. The encoded envelope has no top-level
+// "variants" or "exact_ioc_strings".
+
+$registryCount = 0;
+foreach ($entries as $idx => $entryName) {
+    if (!preg_match('#^portfolio-guard/data/signatures[^/]*\.json$#i', $entryName)) {
+        continue;
+    }
+    $registryCount++;
+    $data = json_decode($zip->getFromIndex($idx), true);
+    $encoded = is_array($data) && isset($data['encoding'], $data['payload'])
+        && !isset($data['variants']) && !isset($data['exact_ioc_strings']);
+    if ($encoded) {
+        rpt_pass("$entryName is stored encoded");
+    } else {
+        rpt_fail("$entryName is stored encoded", 'file is readable registry text; run php portfolio-guard/scripts/encode-registry.php');
+    }
+}
+if ($registryCount === 0) {
+    rpt_fail('registry files present', 'no portfolio-guard/data/signatures*.json found in ZIP');
+}
+
 // ── Version consistency: plugin header ───────────────────────────────────────
 
 $pluginPhpIdx = array_search('portfolio-guard/portfolio-guard.php', $entriesLower);
